@@ -82,6 +82,28 @@ article th,article td{border:1px solid var(--border);padding:8px 10px;text-align
 article th{background:var(--card);font-weight:600;}
 article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 .foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;}
+html{scroll-behavior:smooth;}
+article [id]{scroll-margin-top:16px;}
+.wrap.with-toc{max-width:1100px;}
+.layout{display:grid;grid-template-columns:240px minmax(0,760px);gap:48px;justify-content:center;}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;
+ padding-top:52px;font-size:14px;}
+.toc summary{list-style:none;cursor:default;margin:0 0 10px;font-size:12px;font-weight:700;
+ letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.toc summary::-webkit-details-marker{display:none;}
+.toc ol{list-style:none;margin:0;padding:0;}
+.toc a{display:block;padding:5px 10px;border-left:2px solid var(--border);color:var(--muted);line-height:1.35;}
+.toc a:hover{color:var(--fg);text-decoration:none;border-left-color:var(--muted);}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600;}
+.toc .lvl-3 a{padding:3px 10px 3px 24px;font-size:13px;}
+@media (max-width:999px){
+ .layout{display:block;}
+ .toc{position:static;max-height:none;padding:12px 14px;margin:0 0 20px;border:1px solid var(--border);
+  border-radius:10px;background:var(--card);}
+ .toc summary{cursor:pointer;margin:0;}
+ .toc summary:after{content:" \25BE";}
+ .toc details[open] summary{margin-bottom:10px;}
+}
 @media (prefers-color-scheme:dark){
  :root{--fg:#f0f6fc;--muted:#9198a1;--accent:#58a6ff;--accent-hover:#1f6feb;
   --border:#3d444d;--bg:#0d1117;--card:#151b23;--chip:#121d2f;--chip-fg:#79c0ff;
@@ -91,7 +113,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
  .topic-chip{border-color:#1f6feb;}
 }
 </style></head>
-<body><div class="wrap">
+<body><div class="wrap with-toc"><div class="layout"><nav class="toc" aria-label="In this issue"><details open><summary>In this issue</summary><ol><li class="lvl-2"><a href="#universe-2026-copilot-is-now-part-of-the-platform">Universe 2026: Copilot is now part of the platform</a></li><li class="lvl-3"><a href="#github-enterprise-now-includes-copilot-access">GitHub Enterprise now includes Copilot access</a></li><li class="lvl-3"><a href="#copilot-fusion-ga">Copilot Fusion (GA)</a></li><li class="lvl-3"><a href="#one-connected-copilot-cloud-experience-ga">One connected Copilot cloud experience (GA)</a></li><li class="lvl-3"><a href="#copilot-code-review-max-effort-and-approvals">Copilot code review: Max effort and approvals</a></li><li class="lvl-2"><a href="#everything-that-shipped-at-universe">Everything that shipped at Universe</a></li><li class="lvl-2"><a href="#copilot-ai">Copilot &amp; AI</a></li><li class="lvl-2"><a href="#ide-updates">IDE Updates</a></li><li class="lvl-2"><a href="#security-compliance-ghas">Security &amp; Compliance (GHAS)</a></li><li class="lvl-3"><a href="#github-code-quality">GitHub Code Quality</a></li><li class="lvl-2"><a href="#enterprise-administration-ghe">Enterprise Administration (GHE)</a></li><li class="lvl-2"><a href="#platform-devex">Platform &amp; DevEx</a></li><li class="lvl-2"><a href="#resources-training">Resources &amp; Training</a></li><li class="lvl-2"><a href="#events">Events</a></li><li class="lvl-3"><a href="#virtual-events">Virtual Events</a></li><li class="lvl-3"><a href="#in-person-events">In-Person Events</a></li><li class="lvl-2"><a href="#deprecations-migration-notices">Deprecations &amp; Migration Notices</a></li></ol></details></nav><div class="content">
 <a class="back" href="../index.html">&larr; All issues</a>
 <article><h1>James' Curated GitHub Newsletter, October 2026</h1>
 <p><em><a href="https://josumah.github.io/mm-newsletter/issues/2026-10.html" target="_blank" rel="noopener">Read this issue online</a> or <a href="https://josumah.github.io/mm-newsletter/" target="_blank" rel="noopener">browse every past issue in the archive</a>.</em></p>
@@ -102,18 +124,18 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <li><strong>GHAS leaned hard into AI</strong>: AI Scan for pull requests and agentic autofix are <code>GA</code>, with AI secret detection, a package firewall, and reachability analysis in <code>PREVIEW</code>.</li>
 </ul>
 <hr>
-<h2>Universe 2026: Copilot is now part of the platform</h2>
+<h2 id="universe-2026-copilot-is-now-part-of-the-platform">Universe 2026: Copilot is now part of the platform</h2>
 <p>The theme this year was pretty clear. Copilot is no longer just a separate add-on. It's becoming part of how GitHub Enterprise works, from licensing to where agents run to how code gets reviewed and approved.</p>
-<h3><strong>GitHub Enterprise now includes Copilot access</strong></h3>
+<h3 id="github-enterprise-now-includes-copilot-access"><strong>GitHub Enterprise now includes Copilot access</strong></h3>
 <p>Enterprises working with a GitHub or Microsoft account team can now get Copilot included with GitHub Enterprise for every licensed user. Instead of managing Copilot seat counts and usage separately, AI usage is metered from the first request against your enterprise budget, using the policies, alerts, and cost centers you already have. Code completion and next edit suggestions keep working even with no budget, while Copilot Chat, code review, and cloud agents need available budget, and an exhausted budget never removes access. Users without a GitHub Enterprise license can get the same access through <strong>Copilot Standalone at $10 per user per month</strong>, and Copilot Business and Copilot Enterprise are still available if your current setup works for you. This is available now for GitHub Enterprise Cloud through your account team (self-serve comes later in stages), so this is one we should walk through together. <a href="https://github.blog/changelog/2026-10-28-github-enterprise-now-includes-access-to-github-copilot" target="_blank" rel="noopener">Changelog</a> | <a href="https://docs.github.com/copilot/get-started/whats-changing-with-github-enterprise-and-copilot" target="_blank" rel="noopener">What's changing</a> | <a href="https://docs.github.com/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing" target="_blank" rel="noopener">Billing docs</a> | <a href="https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/" target="_blank" rel="noopener">Keynote recap</a></p>
-<h3><strong>Copilot Fusion</strong> (<code>GA</code>)</h3>
+<h3 id="copilot-fusion-ga"><strong>Copilot Fusion</strong> (<code>GA</code>)</h3>
 <p>Instead of picking a model for every task, developers pick <strong>Copilot Fusion</strong> and an effort level (Standard, High, or Max). Fusion decides whether one model handles the task or whether models work together, either by escalating from a cheaper draft to a stronger model or by having one model critique another's work. Fusion only uses models enabled in your enterprise and organization policies, admins can exclude a model from Fusion without disabling it for everyone, and Fusion can be set as the default through enterprise-managed settings. Billing is per model at each model's standard rate, with a limited-time 30% discount on Fusion usage (the VS Code release notes list it through November 30). It's available in VS Code, the Copilot app, Copilot CLI, and JetBrains, and intelligent routing to on-device models is in experimental preview. <a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion" target="_blank" rel="noopener">Changelog</a> | <a href="https://docs.github.com/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener">Fusion docs</a> | <a href="https://docs.github.com/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models" target="_blank" rel="noopener">Admin model controls</a> | <a href="https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models" target="_blank" rel="noopener">Local model routing</a></p>
-<h3><strong>One connected Copilot cloud experience</strong> (<code>GA</code>)</h3>
+<h3 id="one-connected-copilot-cloud-experience-ga"><strong>One connected Copilot cloud experience</strong> (<code>GA</code>)</h3>
 <p>A Copilot task can now start on github.com, GitHub Mobile, the Copilot app, Copilot CLI, VS Code, Slack, or Teams, and pick back up from any of the others. Sessions run in secure cloud sandboxes that resume where they left off. The cost piece matters here: <strong>billing for cloud sandbox usage begins in November 2026</strong> and draws from your included Actions entitlement, which is now one flexible pool for builds, cloud sandboxes, and (on Enterprise Cloud) larger hosted runners. Usage beyond the entitlement follows your existing rates and budgets, so we should take a quick look at your Actions consumption before agent usage ramps. <a href="https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience" target="_blank" rel="noopener">Changelog</a> | <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github" target="_blank" rel="noopener">Docs</a></p>
-<h3><strong>Copilot code review: Max effort and approvals</strong></h3>
+<h3 id="copilot-code-review-max-effort-and-approvals"><strong>Copilot code review: Max effort and approvals</strong></h3>
 <p>Copilot code review added a <strong>Max</strong> effort level (<code>PREVIEW</code>) that runs several review agents across models from different providers, then reconciles their findings into one review. It takes longer and uses more AI credits than Lite or Balanced, and admins can cap the maximum effort at the enterprise, organization, or repository level. <strong>Copilot approvals</strong> are now <code>GA</code>: when turned on, Copilot's approval counts toward required approvals, gets dismissed when new commits land, and can be limited to specific file paths. Approvals are off by default. Earlier in October, review also picked up REST and GraphQL API support, Balanced became the default effort level, and org owners can now bill reviews to the organization's cost center instead of individual members' quotas. <a href="https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals" target="_blank" rel="noopener">Max and approvals</a> | <a href="https://github.blog/changelog/2026-10-02-copilot-code-review-api-support-and-new-default-effort-level" target="_blank" rel="noopener">API support</a> | <a href="https://github.blog/changelog/2026-10-08-copilot-code-review-new-organization-billing-options-and-controls" target="_blank" rel="noopener">Billing options</a> | <a href="https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review" target="_blank" rel="noopener">Configure docs</a></p>
 <hr>
-<h2>Everything that shipped at Universe</h2>
+<h2 id="everything-that-shipped-at-universe">Everything that shipped at Universe</h2>
 <p>Here's the full list, pulled from the <a href="https://github.com/events/universe/recap" target="_blank" rel="noopener">Universe recap</a> and GitHub's Universe changelog posts. The bigger items get more detail in the sections below.</p>
 <table><thead><tr>
 <th>Area</th>
@@ -351,7 +373,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 </tr>
 </tbody></table>
 <hr>
-<h2>Copilot &amp; AI</h2>
+<h2 id="copilot-ai">Copilot &amp; AI</h2>
 <ul>
 <li><strong>Copilot Automations grew up.</strong> Automations can now be shared across a team instead of running under one person's identity, fire on 24 new events (including code scanning, secret scanning, and Dependabot alerts), chain into multi-step workflows, and use tools from custom MCP servers. The part I'd point every admin to is the new <strong>AI credit limits</strong> per run, day, week, or month, so a runaway automation can't quietly burn budget. They can also propose improvements to their own prompts based on outcomes, and VS Code can now run them in the cloud when your laptop is closed. <a href="https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations" target="_blank" rel="noopener">Shared automations</a> | <a href="https://github.blog/changelog/2026-10-28-new-tools-triggers-and-cost-controls-for-copilot-automations" target="_blank" rel="noopener">Triggers and cost controls</a> | <a href="https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve" target="_blank" rel="noopener">Self-improvement</a> | <a href="https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations" target="_blank" rel="noopener">Docs</a></li>
 </ul>
@@ -380,7 +402,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <li><strong>GitHub in Slack and Teams:</strong> @GitHub can now work across multiple repositories in one conversation, and the new Teams app turns notifications into fixes and pull requests without leaving the channel. <a href="https://github.blog/changelog/2026-10-15-copilot-in-slack-and-teams-adds-model-and-repository-updates" target="_blank" rel="noopener">Slack and Teams</a> | <a href="https://github.blog/changelog/2026-10-23-turn-notifications-into-code-with-github-copilot-in-teams" target="_blank" rel="noopener">Copilot in Teams</a></li>
 </ul>
 <hr>
-<h2>IDE Updates</h2>
+<h2 id="ide-updates">IDE Updates</h2>
 <ul>
 <li><strong>VS Code</strong> (1.141 through 1.144): The new <strong>Agent Host</strong> keeps sessions running after you close a window, supports remote agents over SSH and dev tunnels, and lets you continue the same session from the Copilot app, Mobile, github.com, or the CLI. The Copilot harness is now the default for new sessions, and admins got managed-settings controls for sandboxing, permissions, default model, and Fusion tier. <a href="https://github.blog/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases" target="_blank" rel="noopener">Universe releases</a> | <a href="https://code.visualstudio.com/updates/v1_144" target="_blank" rel="noopener">VS Code 1.144 notes</a> | <a href="https://github.blog/changelog/2026-10-01-github-copilot-in-vs-code-september-2026-releases" target="_blank" rel="noopener">September releases</a></li>
 </ul>
@@ -394,7 +416,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <li><strong>Copilot CLI</strong> (v1.0.92 through v1.0.105): Enterprise network domain limits, managed control over assisted permissions, Fusion support, a flag to turn off client telemetry, and local model discovery from Ollama. <a href="https://github.com/github/copilot-cli/releases/tag/v1.0.104" target="_blank" rel="noopener">Release notes</a> | <a href="https://github.blog/changelog/2026-10-07-discover-local-models-in-github-copilot-cli" target="_blank" rel="noopener">Local models</a></li>
 </ul>
 <hr>
-<h2>Security &amp; Compliance (GHAS)</h2>
+<h2 id="security-compliance-ghas">Security &amp; Compliance (GHAS)</h2>
 <p>Security had its biggest month in a while. The common thread is AI doing more of the finding and fixing, with clear billing lines so you can decide where to turn it on.</p>
 <ul>
 <li><strong>AI Scan for pull requests</strong> (<code>GA</code>) <strong>and repositories</strong> (<code>PREVIEW</code>): AI Scan finds vulnerabilities in languages CodeQL doesn't cover (PHP, Shell, Terraform, Dockerfiles, JSP, Blazor, and more), and the new repository mode scans a whole repo on demand so you can assign the backlog to Copilot. Pull request findings are advisory and won't block merges. Both consume <strong>Code Security AI credits</strong> (no Copilot license required), with SKU-level budgets available, and security overview now shows AI Scan enablement and remediation metrics. <a href="https://github.blog/changelog/2026-10-15-ai-scan-for-pull-requests-generally-available" target="_blank" rel="noopener">PR scanning GA</a> | <a href="https://github.blog/changelog/2026-10-28-ai-scan-for-repositories-in-public-preview" target="_blank" rel="noopener">Repository scanning</a> | <a href="https://docs.github.com/code-security/concepts/code-scanning/ai-scan-for-repositories" target="_blank" rel="noopener">Docs</a> | <a href="https://github.blog/changelog/2026-10-13-code-scanning-ai-scan-metrics-in-security-overview" target="_blank" rel="noopener">Metrics</a></li>
@@ -423,10 +445,10 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <ul>
 <li><strong>Smaller security updates worth knowing:</strong> Anthropic keys are now blocked by push protection by default, with new Salesforce, Supabase, and Lovable detectors. Push attribution (limited <code>PREVIEW</code>) records who actually pushed each commit, risk assessments now show protected vs. unprotected repos, and CodeQL 2.27.2 improved C++, Go, Rust, and JavaScript analysis. <a href="https://github.blog/changelog/2026-10-13-secret-scanning-blocks-anthropic-keys-by-default-adds-salesforce" target="_blank" rel="noopener">Secret detectors</a> | <a href="https://github.blog/changelog/2026-10-12-push-attribution-public-preview" target="_blank" rel="noopener">Push attribution</a> | <a href="https://github.blog/changelog/2026-11-02-security-risk-assessments-include-repository-protection-status" target="_blank" rel="noopener">Risk assessments</a> | <a href="https://github.blog/changelog/2026-10-09-codeql-2-27-2-improves-c-go-rust-and-javascript-analysis" target="_blank" rel="noopener">CodeQL 2.27.2</a></li>
 </ul>
-<h3><strong>GitHub Code Quality</strong></h3>
+<h3 id="github-code-quality"><strong>GitHub Code Quality</strong></h3>
 <p>There wasn't a new Code Quality launch at Universe, but October filled in some useful admin gaps after the July GA. You can now <strong>download Code Quality license usage as a CSV</strong> showing every active committer and which repos they touched, which makes it easy for us to spot where turning Code Quality off would free licenses next cycle (it's billed per active committer). Dismissals and reopenings of findings now show up in the <strong>audit log</strong>, coverage uploads no longer fail CI on branches without a pull request, and weekly scheduled scans now wait for a real push or pull request, so dormant repos stop scanning every week. If your team is thinking about AI-generated code quality more broadly, the "AI Code Hygiene" webinar in the Events section below is a good fit. <a href="https://github.blog/changelog/2026-10-15-download-github-code-quality-license-usage-as-a-csv" target="_blank" rel="noopener">License CSV</a> | <a href="https://github.blog/changelog/2026-10-13-audit-github-code-quality-finding-dismissals-and-reopenings" target="_blank" rel="noopener">Audit log</a> | <a href="https://github.blog/changelog/2026-10-01-code-coverage-uploads-no-longer-fail-ci-for-new-branches" target="_blank" rel="noopener">Coverage fix</a> | <a href="https://github.blog/changelog/2026-10-01-scheduled-code-scanning-skips-inactive-repositories" target="_blank" rel="noopener">Inactive repos</a> | <a href="https://docs.github.com/enterprise-cloud@latest/code-security/how-tos/maintain-quality-code/view-and-manage-cost" target="_blank" rel="noopener">Cost docs</a></p>
 <hr>
-<h2>Enterprise Administration (GHE)</h2>
+<h2 id="enterprise-administration-ghe">Enterprise Administration (GHE)</h2>
 <ul>
 <li><strong>GHES security patches:</strong> If you run GitHub Enterprise Server 3.18 through 3.22, the October 6 patch releases fix a high-severity issue in secret scanning validity checks that could lead to remote code execution (CVE-2026-96890), plus a medium-severity default-branch bypass. I'd prioritize this one. <a href="https://docs.github.com/en/enterprise-server@3.22/admin/release-notes" target="_blank" rel="noopener">GHES 3.22 release notes</a></li>
 </ul>
@@ -449,7 +471,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <li><strong>EMU deprovisioning fix:</strong> Between June 1 and June 13, some Enterprise Managed User accounts deprovisioned through SCIM were deleted instead of suspended, so they show up as ghost users. GitHub has published the details and the fix. <a href="https://github.blog/changelog/2026-10-23-emu-deletions-fix" target="_blank" rel="noopener">Changelog</a></li>
 </ul>
 <hr>
-<h2>Platform &amp; DevEx</h2>
+<h2 id="platform-devex">Platform &amp; DevEx</h2>
 <ul>
 <li><strong>Stacked pull requests</strong> (<code>GA</code>): Break big changes into smaller pull requests that get reviewed on their own and merge together. GA adds approvals that survive rebases, signed rebase commits, merge queue support for the whole stack, and auto-merge rolling out over the next few weeks. <a href="https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available" target="_blank" rel="noopener">Changelog</a> | <a href="https://gh.io/stacks" target="_blank" rel="noopener">Docs</a></li>
 </ul>
@@ -472,7 +494,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <li><strong>Reliability:</strong> October had several high-impact incidents, including two short write outages on October 7, an Actions, Pages, and webhooks disruption on October 19, and pull request and webhook delays on October 21. GitHub's status history has the details, and the Universe keynote noted the multi-region Azure migration is expected to finish early next year. <a href="https://www.githubstatus.com/history" target="_blank" rel="noopener">Status history</a> | <a href="https://github.blog/news-insights/company-news/github-availability-report-september-2026/" target="_blank" rel="noopener">September availability report</a></li>
 </ul>
 <hr>
-<h2>Resources &amp; Training</h2>
+<h2 id="resources-training">Resources &amp; Training</h2>
 <ul>
 <li><strong>2026 Octoverse:</strong> As of September, more than 40% of pull requests start with an agent (up from 17% in March), and 61% of Copilot users used more than one model. It also has an industry view for the first time, which is handy for benchmarking. <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">Read the report</a></li>
 </ul>
@@ -523,8 +545,8 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 </tr>
 </tbody></table>
 <hr>
-<h2>Events</h2>
-<h3>Virtual Events</h3>
+<h2 id="events">Events</h2>
+<h3 id="virtual-events">Virtual Events</h3>
 <table><thead><tr>
 <th>Date</th>
 <th>Event</th>
@@ -571,7 +593,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <td>Agents, enterprise, security, roadmap</td>
 </tr>
 </tbody></table>
-<h3>In-Person Events</h3>
+<h3 id="in-person-events">In-Person Events</h3>
 <table><thead><tr>
 <th>Date</th>
 <th>Event</th>
@@ -615,7 +637,7 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 </tbody></table>
 <p>The Agentic Days are hands-on sessions run by GitHub and Microsoft, covering the Copilot app, CLI, and coding agents announced at Universe. They're a great fit if your team wants to see this stuff working before we talk rollout.</p>
 <hr>
-<h2>Deprecations &amp; Migration Notices</h2>
+<h2 id="deprecations-migration-notices">Deprecations &amp; Migration Notices</h2>
 <ul>
 <li><strong>More Copilot models retire on November 16.</strong> <strong>Claude Opus 4.8</strong> and <strong>Claude Opus 5</strong> move to Claude Opus 5.5, and <strong>GPT-5.6 Terra</strong> moves to GPT-6.1 Sol or GPT-6 Luna. This follows the October 2 and October 19 removals (including GPT-5.5, GPT-5.4, Gemini 3.7 Flash, Grok 4.5, and Claude Opus 4.7). If an instruction file, automation, or workflow pins one of these, switch it and confirm the replacement is enabled in your model policy. <a href="https://github.blog/changelog/2026-10-15-upcoming-deprecation-of-selected-github-copilot-models-in-mid-november" target="_blank" rel="noopener">November 16 notice</a> | <a href="https://github.blog/changelog/2026-10-19-github-copilot-models-deprecated-on-october-19-2026" target="_blank" rel="noopener">October 19 removals</a> | <a href="https://github.blog/changelog/2026-10-02-selected-models-in-github-copilot-deprecated" target="_blank" rel="noopener">October 2 removals</a> | <a href="https://docs.github.com/copilot/reference/ai-models/supported-models" target="_blank" rel="noopener">Supported models</a></li>
 </ul>
@@ -637,4 +659,21 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 <hr>
 <p>That's the roundup. Universe gave us a lot to work with, and the GitHub Enterprise and Copilot change is the one I'd most like to talk through with each of you, since it touches licensing, budgets, and how you roll Copilot out. Send me a few times that work and I'll get something on the calendar. Let me know if you have any questions.</p></article>
 <div class="foot">Curated by James Osumah &middot; GitHub. Product details link to the official GitHub changelog and blog.</div>
-</div></body></html>
+</div></div></div><script>
+(function(){
+ var nav=document.querySelector('.toc');if(!nav)return;
+ var details=nav.querySelector('details');
+ var narrow=window.matchMedia('(max-width:999px)');
+ function sync(){details.open=!narrow.matches;}
+ sync();narrow.addEventListener('change',sync);
+ nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&narrow.matches)details.open=false;});
+ var links={};nav.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+ var heads=Array.prototype.filter.call(document.querySelectorAll('article h2[id],article h3[id]'),function(h){return links[h.id];});
+ function update(){
+  var current=heads[0];
+  heads.forEach(function(h){if(h.getBoundingClientRect().top<=120)current=h;});
+  Object.keys(links).forEach(function(id){links[id].classList.toggle('active',current&&id===current.id);});
+ }
+ window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script></body></html>

@@ -82,6 +82,28 @@ article th,article td{border:1px solid var(--border);padding:8px 10px;text-align
 article th{background:var(--card);font-weight:600;}
 article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
 .foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;}
+html{scroll-behavior:smooth;}
+article [id]{scroll-margin-top:16px;}
+.wrap.with-toc{max-width:1100px;}
+.layout{display:grid;grid-template-columns:240px minmax(0,760px);gap:48px;justify-content:center;}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;
+ padding-top:52px;font-size:14px;}
+.toc summary{list-style:none;cursor:default;margin:0 0 10px;font-size:12px;font-weight:700;
+ letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.toc summary::-webkit-details-marker{display:none;}
+.toc ol{list-style:none;margin:0;padding:0;}
+.toc a{display:block;padding:5px 10px;border-left:2px solid var(--border);color:var(--muted);line-height:1.35;}
+.toc a:hover{color:var(--fg);text-decoration:none;border-left-color:var(--muted);}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600;}
+.toc .lvl-3 a{padding:3px 10px 3px 24px;font-size:13px;}
+@media (max-width:999px){
+ .layout{display:block;}
+ .toc{position:static;max-height:none;padding:12px 14px;margin:0 0 20px;border:1px solid var(--border);
+  border-radius:10px;background:var(--card);}
+ .toc summary{cursor:pointer;margin:0;}
+ .toc summary:after{content:" \25BE";}
+ .toc details[open] summary{margin-bottom:10px;}
+}
 @media (prefers-color-scheme:dark){
  :root{--fg:#f0f6fc;--muted:#9198a1;--accent:#58a6ff;--accent-hover:#1f6feb;
   --border:#3d444d;--bg:#0d1117;--card:#151b23;--chip:#121d2f;--chip-fg:#79c0ff;
@@ -107,15 +129,28 @@ article hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
   </div>
   <div class="featured-content">
     <p class="featured-label">Latest issue</p>
-    <h2><a href="issues/2026-10.html">October 2026</a></h2>
+    <h2><a href="issues/2026-11.html">November 2026</a></h2>
     <div class="topics"><span class="topic-chip">Copilot &amp; AI</span><span class="topic-chip">Enterprise</span><span class="topic-chip">Security</span></div>
-    <p class="issue-stats">44 updates &middot; 15 events &middot; 6 notices</p>
+    <p class="issue-stats">39 updates &middot; 19 events &middot; 6 notices</p>
     <p class="links">
-      <a class="primary" href="issues/2026-10.html">Read online</a>
-      <a href="newsletters/2026-10_newsletter.md">Download .md</a>
+      <a class="primary" href="issues/2026-11.html">Read online</a>
+      <a href="newsletters/2026-11_newsletter.md">Download .md</a>
     </p>
   </div>
 </section><div class="issue-card">
+  <div class="issue-title">
+    <div class="mini-cover" aria-hidden="true"><img src="assets/github-mark.svg" alt=""></div>
+    <div class="issue-info">
+      <h2><a href="issues/2026-10.html">October 2026</a></h2>
+      <div class="topics"><span class="topic-chip">Copilot &amp; AI</span><span class="topic-chip">Enterprise</span><span class="topic-chip">Security</span></div>
+      <p class="issue-stats">44 updates &middot; 15 events &middot; 6 notices</p>
+    </div>
+  </div>
+  <p class="links">
+    <a class="primary" href="issues/2026-10.html">Read online</a>
+    <a href="newsletters/2026-10_newsletter.md">Download .md</a>
+  </p>
+</div><div class="issue-card">
   <div class="issue-title">
     <div class="mini-cover" aria-hidden="true"><img src="assets/github-mark.svg" alt=""></div>
     <div class="issue-info">
